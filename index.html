@@ -16,7 +16,7 @@
  --shadow-lg:0 1px 1px rgba(30,25,10,.04),0 8px 20px -4px rgba(30,25,10,.06),0 50px 100px -24px rgba(40,25,5,.22);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Cited Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-optical-sizing:auto;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;font-feature-settings:"cv11","ss01"}
 a{color:inherit}
 svg{display:block}
@@ -83,7 +83,7 @@ em{font-style:normal}
 .ai-av svg{width:14px;height:14px}
 .live{font-size:12px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:7px}
 .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 3px rgba(43,182,115,.16)}
-.chat-body{padding:22px 20px 8px;min-height:452px}
+.chat-body{padding:22px 20px 8px}
 .u{display:flex;justify-content:flex-end;margin-bottom:18px}
 .u p{background:var(--ink);color:#fff;padding:11px 16px;border-radius:18px 18px 4px 18px;font-size:15px;max-width:85%;overflow-wrap:anywhere}
 .a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
@@ -279,7 +279,7 @@ em{font-style:normal}
 .wrh em{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(43,182,115,.14);color:#4fd18f}
 .wrep>span{display:block;height:6px;border-radius:4px;background:#2c2f39;margin-top:7px}
 /* pricing */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;align-items:stretch}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:64px;align-items:stretch}
 .tier{background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(30,25,10,.03);padding:34px 30px 30px;display:flex;flex-direction:column;min-width:0;position:relative}
 .tier.hot{background:var(--dark);color:#fff;box-shadow:0 0 0 1px var(--dark),0 40px 80px -30px rgba(20,12,4,.5);background-image:radial-gradient(500px 300px at 100% 0,rgba(240,83,28,.24),transparent 70%)}
 .tier .nm{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:620;color:var(--ink2)}
@@ -419,6 +419,29 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.rform{display:grid;gap:10px}
+.rform .fld input,.rform .fld select{width:100%;height:56px;border:0;border-radius:15px;background:#fff;box-shadow:0 0 0 1px var(--line2) inset;color:var(--ink);font:inherit;font-size:16px;padding:22px 16px 6px}
+.rform .fld label{color:var(--mute)}
+.rform .btn{--h:56px;width:100%}
+.rform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rform .okmsg{display:none;padding:16px;border-radius:14px;background:#e9f7ef;color:#14532d;font-size:15px}
+.rform .errmsg{display:none;padding:12px 14px;border-radius:12px;background:#fdecec;color:#7f1d1d;font-size:14px}
+.rform.sent .okmsg{display:block}.rform.sent .fields{display:none}
+.rform .stamp,.stamp{font-size:12.5px;color:var(--mute)}
+.dark .rform .fld input,.dark .rform .fld select{background:#15161c;box-shadow:0 0 0 1px #25272f inset;color:#fff}
+.dark .rform .fld label{color:#7d808c}
+.dark .rform .okmsg{background:#12301f;color:#bff0d0}
+.planline{display:none;margin:0 auto 14px;font-size:14px;color:#ffae73}
+.sources{margin-top:22px}
+.sources h4{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.sources ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sources li{font-size:13px;color:var(--ink2);background:var(--bg2);padding:7px 12px;border-radius:999px}
+.tiers.four{grid-template-columns:repeat(2,1fr)}
+.tier .when{font-size:13.5px;color:var(--mute);margin:-10px 0 18px}
+.tier.hot .when{color:#8c8f9a}
+@media (max-width:640px){.rform .two{grid-template-columns:1fr}.tiers.four{grid-template-columns:1fr}}
+@media (min-width:1100px){.tiers{grid-template-columns:repeat(4,1fr)}.tier{padding:30px 22px 26px}.amt{font-size:46px}}
 </style>
 </head>
 <body>
@@ -443,7 +466,7 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
  <a class="logo" href="#top" aria-label="Cited home"><img src="cited-logo-dark.svg" alt="Cited" width="87" height="28" style="display:block;height:28px;width:auto"></a>
  <div class="navlinks">
   <a class="t" href="#why">Why it matters</a><a class="t" href="#sample">The audit</a><a class="t" href="#how">How it works</a><a class="t" href="#pricing">Pricing</a><a class="t" href="#faq">FAQ</a>
-  <a class="btn sm" href="#start">Get my free audit</a>
+  <a class="btn sm" href="#start" data-plan="Free audit">Get my free report</a>
  </div>
 </div></nav>
 
@@ -453,7 +476,7 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
   <h1>Find out who AI sends <span>your customers to.</span></h1>
   <p class="lead">AI doesn't give your customers a page of links. It gives them a few names to call. We'll show you who they are, and whether you're one of them.</p>
   <div class="ctas">
-   <a class="btn acc" href="#start">Get my free audit <svg><use href="#arrow"/></svg></a>
+   <a class="btn acc" href="#start" data-plan="Free audit">Get my free report</a>
    <a class="tlink" href="#sample">See a sample report <svg><use href="#arrow"/></svg></a>
   </div>
   <div class="assure"><span><svg><use href="#check"/></svg>Free</span><span><svg><use href="#check"/></svg>No obligation</span><span><svg><use href="#check"/></svg>Plain English</span></div>
@@ -461,17 +484,29 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
 
  <div class="hcard">
   <div class="chat" aria-label="Example of an AI assistant answer, with business names redacted">
-   <div class="chat-top"><span class="who"><span class="ai-av"><svg><use href="#spark"/></svg></span>AI assistant</span><span class="live">Example answer, names hidden</span></div>
-   <div class="chat-body" id="chatBody" aria-live="polite"></div>
+   <div class="chat-top"><span class="who"><span class="ai-av"><svg><use href="#spark"/></svg></span>AI assistant</span><span class="live">Example · names hidden · checked 6 Dec 2026</span></div>
+   <div class="chat-body" id="chatBody"><div class="u"><p>Best plumber in Sheffield?</p></div>
+<div class="a"><span class="ai-av"></span><div><p class="txt"><b>Real check, 6 Dec 2026.</b> We asked 3 AI assistants 8 questions each about plumbers in Sheffield: 24 answers in total. Then we looked for one Sheffield plumbing and heating company (name hidden).</p>
+<div class="verdict" style="margin:14px 0"><div><div class="big">0 of 24</div><p>answers named this company.</p></div></div>
+<p class="note">Scope: one company, one trade, one area, one day. AI answers change. Your report shows your own numbers, dated.</p></div></div></div>
    <div class="chat-foot">
-    <form class="composer" id="demoForm" autocomplete="off">
-     <span class="lbl">Best</span>
-     <label class="sr" for="trade">Trade</label><input id="trade" value="Electrician" placeholder="Trade" maxlength="40">
-     <span class="in">in</span>
-     <label class="sr" for="area">Area</label><input id="area" value="Wandsworth" placeholder="Area" maxlength="40">
-     <button class="send" type="submit" aria-label="Ask"><svg><use href="#up"/></svg></button>
-    </form>
-    <p class="hint">Try your own trade and area.</p>
+ <form class="rform" id="hForm" novalidate>
+  <div class="fields" style="display:grid;gap:10px">
+   <div class="fld"><label for="hbiz">Business name</label><input id="hbiz" name="business" required maxlength="80" autocomplete="organization"></div>
+   <div class="two">
+    <div class="fld"><label for="htrade">Trade</label><select id="htrade" name="trade" required><option value="">Choose one</option><option>Electrician</option><option>Plumber</option><option>Heating engineer</option><option>Roofer</option><option>Builder</option><option>Locksmith</option><option>Other</option></select></div>
+    <div class="fld"><label for="harea">Area</label><input id="harea" name="area" required maxlength="60" placeholder="Town or postcode"></div>
+   </div>
+   <div class="fld"><label for="hemail">Email for the report</label><input id="hemail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+   <input type="hidden" name="plan" value="Free audit">
+   <label class="consent" style="display:flex;gap:10px;font-size:13px;color:var(--body);align-items:flex-start"><input type="checkbox" name="consent" required style="margin-top:3px"> I'm happy for Cited to email me the free report and the occasional follow-up. I can opt out at any time.</label>
+   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+   <button class="btn acc" type="submit">Get my free report</button>
+   <p class="errmsg" role="alert"></p>
+  </div>
+  <p class="okmsg" role="status">Thanks. Your request is in. We email the free one-page report to the address you gave, usually within one working day. Nothing else is sent. <a href="report-thanks.html" style="color:inherit;font-weight:600">What happens next</a></p>
+ </form>
+   <p class="hint">Free. No card. One page, plain English. Your report shows its own date and scope.</p>
    </div>
   </div>
  </div>
@@ -520,11 +555,12 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
    <li><span class="k">3</span><div><b>Where the answers come from</b><span>What AI looks at when it picks names in your area.</span></div></li>
    <li><span class="k">4</span><div><b>Your top fixes</b><span>In order, so you know what to do first.</span></div></li>
   </ol>
-  <a class="btn acc" href="#start">Get my free audit <svg><use href="#arrow"/></svg></a>
+  <div class="sources"><h4>Where the answers came from</h4><ul><li>The AI assistants' own replies</li><li>Business websites</li><li>Google Business Profiles</li><li>Review sites</li><li>Local and trade directories</li></ul><p class="stamp" style="margin-top:12px">Your report lists which of these each assistant leaned on for your trade and area.</p></div>
+  <p style="margin-top:26px"><a class="btn acc" href="#start" data-plan="Free audit">Get my free report</a> &nbsp; <a class="tlink" href="sample-report.html">See the full sample report</a></p>
  </div>
 
  <div class="report" role="img" aria-label="Sample audit report for an electrician, with business names hidden. Result: not named.">
-  <div class="rh"><span class="logo"><span class="mark"><svg><use href="#cmark"/></svg></span>AI visibility audit</span><span class="tagp">Sample · names hidden</span></div>
+  <div class="rh"><span class="logo"><span class="mark"><svg><use href="#cmark"/></svg></span>AI visibility audit</span><span class="tagp">Sample · names hidden · 6 Dec 2026</span></div>
   <div class="rb">
    <div class="rmeta"><div>Trade<b>Electrician</b></div><div>Area<b>Wandsworth</b></div><div>Business<b><span class="redact" style="width:96px;height:11px"></span></b></div></div>
    <div class="verdict"><div><div class="big">Not named.</div><p>The customer asking gets three other firms to call.</p></div><span class="ring"><svg><use href="#x"/></svg></span></div>
@@ -590,26 +626,33 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
  <div class="head c">
   <div class="eyebrow">Pricing</div>
   <h2 class="h2">Free to find out. <em>Fair to fix.</em></h2>
-  <p class="lead">Start with the audit. Only pay if you want us to do the work.</p>
+  <p class="lead">Start with the audit. Only pay if you want us to do the work. Every plan starts from the free report.</p>
  </div>
  <div class="tiers">
   <div class="tier">
    <div class="nm">Audit</div><p class="desc">See where you stand today.</p>
    <div class="amt">Free</div>
    <ul><li><svg><use href="#check"/></svg>The real answers for your trade and area</li><li><svg><use href="#check"/></svg>Who gets named instead of you</li><li><svg><use href="#check"/></svg>Your top fixes, ranked</li><li><svg><use href="#check"/></svg>No obligation</li></ul>
-   <a class="btn line" href="#start">Get my free audit</a>
+   <a class="btn line" href="#start" data-plan="Free audit">Get my free report</a>
+  </div>
+  <div class="tier">
+   <div class="nm">Cited Fix</div><p class="desc">One fixed price, no subscription.</p>
+   <div class="amt">&pound;395<small>one-off</small></div>
+   <ul><li><svg><use href="#check"/></svg>A service page for your trade and area, plus 2 more area pages</li><li><svg><use href="#check"/></svg>Google Business Profile tidied: categories, services, description, review-request link</li><li><svg><use href="#check"/></svg>Listings in 10 UK directories and trade bodies you are missing from</li><li><svg><use href="#check"/></svg>A re-run of the same AI questions 30 days later, with a before and after page</li></ul>
+   <p class="when">Done within 10 working days of getting your access. We promise the work and the re-check, not a ranking.</p>
+   <a class="btn line" href="#start" data-plan="Cited Fix, £395 one-off">Choose Cited Fix</a>
   </div>
   <div class="tier hot">
    <div class="nm">Fix &amp; Prove <span class="rec">Done for you</span></div><p class="desc">We do the work, every week.</p>
    <div class="amt">&pound;449<small>per month</small></div>
-   <ul><li><svg><use href="#check"/></svg>A full audit to start</li><li><svg><use href="#check"/></svg>A fix every week, done for you</li><li><svg><use href="#check"/></svg>A weekly check of what AI is saying</li><li><svg><use href="#check"/></svg>Nothing goes out without your OK</li><li><svg><use href="#check"/></svg>Cancel any month</li></ul>
-   <a class="btn acc" href="#start">Start fixing</a>
+   <ul><li><svg><use href="#check"/></svg>A full audit to start</li><li><svg><use href="#check"/></svg>One fix a week, done for you</li><li><svg><use href="#check"/></svg>A check of what AI says, every week</li><li><svg><use href="#check"/></svg>Nothing goes out without your OK</li><li><svg><use href="#check"/></svg>Cancel any month, billed monthly</li></ul>
+   <a class="btn acc" href="#start" data-plan="Fix &amp; Prove, £449 per month">Choose Fix &amp; Prove</a>
   </div>
   <div class="tier">
-   <div class="nm">Fix Sprint</div><p class="desc">Months of fixes, done in two weeks.</p>
+   <div class="nm">Fix Sprint</div><p class="desc">Every fix from your audit, in two weeks.</p>
    <div class="amt">&pound;950<small>one-off</small></div>
-   <ul><li><svg><use href="#check"/></svg>A full audit, not a sample</li><li><svg><use href="#check"/></svg>Every fix from your audit, done in two weeks</li><li><svg><use href="#check"/></svg>A before and after report</li></ul>
-   <a class="btn line" href="#start">Book a sprint</a>
+   <ul><li><svg><use href="#check"/></svg>A full audit, not a sample</li><li><svg><use href="#check"/></svg>Every fix from your audit, done in 14 days from the day we have your access</li><li><svg><use href="#check"/></svg>A before and after report from a re-check 30 days later</li></ul>
+   <a class="btn line" href="#start" data-plan="Fix Sprint, £950 one-off">Choose Fix Sprint</a>
   </div>
  </div>
 </div></section>
@@ -618,10 +661,10 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
  <div>
   <div class="eyebrow">Questions</div>
   <h2 class="h2">The short <em>answers.</em></h2>
-  <p class="contact">Anything else? Email <a href="mailto:hello@citedlocal.co.uk">hello@citedlocal.co.uk</a></p>
+  <p class="contact">Anything else? Email hello@citedlocal.co.uk</p>
  </div>
  <div class="faq">
-  <details open><summary>What do I need to send you?<i><svg><use href="#plus"/></svg></i></summary><p>Your business name, your trade and the area you cover. That's it.</p></details>
+  <details open><summary>What do I need to send you?<i><svg><use href="#plus"/></svg></i></summary><p>Your business name, your trade, the area you cover and an email address for the report. That's it.</p></details>
   <details><summary>Is the audit really free?<i><svg><use href="#plus"/></svg></i></summary><p>Yes. No card, no contract, no hard sell. If you want help afterwards, just ask. If not, the report is yours to keep.</p></details>
   <details><summary>I'm already on Google. Isn't that enough?<i><svg><use href="#plus"/></svg></i></summary><p>Not any more. Google gives customers a page of results to look through. AI gives them a few names, and that's often all they look at.</p></details>
   <details><summary>Which AI do you check?<i><svg><use href="#plus"/></svg></i></summary><p>The ones your customers are most likely to use, asked the way a customer would ask. You see exactly what each one says.</p></details>
@@ -633,74 +676,61 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
 <section class="dark close" id="start"><div class="wrap">
  <h2>Stop AI sending your customers <span>to your competitors</span></h2>
  <p class="lead">Send us your business name and area. We'll send back the real answers. Free.</p>
- <form class="req" id="reqForm">
-  <div class="fld"><label for="biz">Business name and trade</label><input id="biz" required placeholder="Your business, your trade" maxlength="80"></div>
-  <div class="fld"><label for="barea">Area</label><input id="barea" required placeholder="Town or postcode" maxlength="40"></div>
-  <button class="btn acc" type="submit">Get my free audit <svg><use href="#arrow"/></svg></button>
- </form>
- <p class="reqmsg" id="reqmsg">Opens your email app with the request ready to send. Or write to <a href="mailto:hello@citedlocal.co.uk">hello@citedlocal.co.uk</a></p>
+ <div style="max-width:560px;margin:44px auto 0"><p class="planline" id="planline"></p><form class="rform" id="cForm" novalidate>
+  <div class="fields" style="display:grid;gap:10px">
+   <div class="fld"><label for="cbiz">Business name</label><input id="cbiz" name="business" required maxlength="80" autocomplete="organization"></div>
+   <div class="two">
+    <div class="fld"><label for="ctrade">Trade</label><select id="ctrade" name="trade" required><option value="">Choose one</option><option>Electrician</option><option>Plumber</option><option>Heating engineer</option><option>Roofer</option><option>Builder</option><option>Locksmith</option><option>Other</option></select></div>
+    <div class="fld"><label for="carea">Area</label><input id="carea" name="area" required maxlength="60" placeholder="Town or postcode"></div>
+   </div>
+   <div class="fld"><label for="cemail">Email for the report</label><input id="cemail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+   <input type="hidden" name="plan" value="Free audit">
+   <label class="consent" style="display:flex;gap:10px;font-size:13px;color:#a5a8b3;align-items:flex-start"><input type="checkbox" name="consent" required style="margin-top:3px"> I'm happy for Cited to email me the free report and the occasional follow-up. I can opt out at any time.</label>
+   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+   <button class="btn acc" type="submit">Get my free report</button>
+   <p class="errmsg" role="alert"></p>
+  </div>
+  <p class="okmsg" role="status">Thanks. Your request is in. We email the free one-page report to the address you gave, usually within one working day. Nothing else is sent.</p>
+ </form></div>
+ <p class="reqmsg">Free report, usually within one working day. Questions: hello@citedlocal.co.uk</p>
 </div></section>
 
 <footer><div class="wrap">
  <a class="logo" href="#top"><span class="mark"><svg><use href="#cmark"/></svg></span>Cited</a>
- <div class="fr"><a href="#sample">The audit</a><a href="#pricing">Pricing</a><a href="mailto:hello@citedlocal.co.uk">hello@citedlocal.co.uk</a></div>
+ <div class="fr"><a href="#sample">The audit</a><a href="#pricing">Pricing</a>hello@citedlocal.co.uk</div>
 </div></footer>
 
 <script>
 (function(){
- var CONTACT='hello@citedlocal.co.uk';
- var $=function(i){return document.getElementById(i)};
- var body=$('chatBody');
- var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function norm(s){return s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim()}
- function isElec(t){t=norm(t).replace(/^an? /,'');return /^electric(ian|ians|al)?$/.test(t)}
- function isWands(a){return norm(a)==='wandsworth'}
- function plural(t){t=t.toLowerCase();return /s$/.test(t)?t:t+'s'}
- function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
- var AV='<span class="ai-av"><svg><use href="#spark"/></svg></span>';
- var ROWS=[[150,'5.0','100'],[118,'5.0','27'],[136,'4.8','64']];
- function answer(){
-  return '<div class="a">'+AV+'<div><p class="txt">Here are three well-reviewed electricians in Wandsworth:</p>'+
-  ROWS.map(function(r,i){return '<div class="res pop" style="animation-delay:'+(i*.12)+'s"><div><div class="nm"><span class="n">'+(i+1)+'</span><span class="redact" style="width:'+r[0]+'px"></span></div><div class="meta"><svg class="star"><use href="#star"/></svg><span><b>'+r[1]+'</b> ('+r[2]+')</span></div></div><span class="callb"><svg><use href="#phone"/></svg><span>Call</span></span></div>'}).join('')+
-  '<div class="missing pop" style="animation-delay:.42s"><span><b>Not on this list?</b> You\'re not getting the call.</span></div>'+
-  '<p class="note">An example. Names hidden.</p></div></div>';
- }
- function untested(t,a){
-  return '<div class="a">'+AV+'<div class="untested pop"><h3>There is no example for '+esc(plural(t))+' in '+esc(cap(a))+' yet.</h3><p>Your free audit covers your own trade and area. We email you the answers your customers get: who gets named, and whether it\'s you.</p><div class="row"><a class="btn acc sm" href="#start" id="goAudit">Check it for me, free</a><button type="button" class="chip" id="ex">See an example</button></div></div></div>';
- }
- var timer;
- function render(animate){
-  var t=$('trade').value.trim().replace(/^(an?|the)\s+/i,''),a=$('area').value.trim();
-  if(!t||!a){$((!t?'trade':'area')).focus();return}
-  var q='Who\'s the best '+t.toLowerCase()+' in '+cap(a)+'?';
-  body.innerHTML='<div class="u"><p>'+esc(q)+'</p></div><div id="ans"></div>';
-  var ans=$('ans');
-  var html=(isElec(t)&&isWands(a))?answer():untested(t,a);
-  clearTimeout(timer);
-  if(animate&&!reduce){
-   ans.innerHTML='<div class="a">'+AV+'<div class="typing"><i></i><i></i><i></i></div></div>';
-   timer=setTimeout(function(){ans.innerHTML=html;wire(t,a)},750);
-  }else{ans.innerHTML=html;wire(t,a);if(!animate)ans.querySelectorAll('.pop').forEach(function(e){e.style.animation='none'})}
- }
- function wire(t,a){
-  var ex=$('ex');if(ex)ex.onclick=function(){$('trade').value='Electrician';$('area').value='Wandsworth';render(true)};
-  var go=$('goAudit');if(go)go.onclick=function(){$('barea').value=cap(a);};
- }
- $('demoForm').addEventListener('submit',function(e){e.preventDefault();render(true)});
- render(false);
-
- var nav=$('nav');
+ var KEY="1edd928d-d225-41c2-b753-61162c2cfb99";
+ var nav=document.getElementById('nav');
  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}
  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
- $('reqForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var b=$('biz').value.trim(),a=$('barea').value.trim();
-  var mail='Hello,\n\nPlease send me the free AI visibility audit.\n\nBusiness and trade: '+b+'\nArea: '+a+'\n\nThanks';
-  $('reqmsg').textContent='Opening your email app with the request ready to send.';
-  location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Free audit request: '+b)+'&body='+encodeURIComponent(mail);
- });
+ var plan='Free audit';
+ document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+  plan=a.getAttribute('data-plan');
+  var pl=document.getElementById('planline');
+  if(pl){pl.style.display='block';pl.textContent='Plan chosen: '+plan+'. Start with the free report below.'}
+  document.querySelectorAll('input[name=plan]').forEach(function(i){i.value=plan});
+ })});
+ function wire(id){
+  var f=document.getElementById(id);if(!f)return;
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   var err=f.querySelector('.errmsg');err.style.display='none';
+   var req=f.querySelectorAll('[required]');
+   for(var i=0;i<req.length;i++){var el=req[i];var bad=el.type==='checkbox'?!el.checked:!el.value.trim();
+    if(bad||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){err.textContent='Please complete every field'+(el.type==='checkbox'?' and tick the box':'')+'.';err.style.display='block';el.focus();return}}
+   var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
+   var d=new FormData(f);var o={access_key:KEY,subject:'Free report request (citedlocal.co.uk)',from_name:'Cited site'};
+   d.forEach(function(v,k){o[k]=v});o.website=o.business;
+   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+   .then(function(r){return r.json()}).then(function(j){
+     if(j&&j.success){f.classList.add('sent')}else{throw new Error('x')}})
+   .catch(function(){btn.disabled=false;btn.textContent='Get my free report';err.textContent='That did not send. Please try again in a minute.';err.style.display='block'});
+  });
+ }
+ wire('hForm');wire('cForm');
 })();
 </script>
 </body>
