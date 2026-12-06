@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location-page builder | Cited</title>
+<style>body{margin:0;background:#fbfaf7;color:#0c0d10;font:16px/1.55 system-ui,sans-serif}.w{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.card{background:#fff;border-radius:20px;box-shadow:0 0 0 1px #e9e5db;padding:24px;margin-top:16px}h1{font-size:32px;letter-spacing:-.03em;margin:14px 0 6px}
+label{display:block;font-size:12px;font-weight:600;color:#8a877f;margin:12px 0 4px}input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #dfd9cc;border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:150px}button{margin-top:16px;width:100%;border:0;border-radius:99px;background:#f0531c;color:#fff;font:inherit;font-weight:600;padding:14px;cursor:pointer}
+.out{white-space:pre-wrap;background:#f3f0e8;border-radius:12px;padding:14px;margin-top:14px;font-size:15px}.s{color:#8a877f;font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}</style></head><body><div class="w"><img src="cited-logo-dark.svg" height="28" alt="Cited"><h1>Location-page builder</h1><p class="s">Fill in the boxes, get a ready-to-paste service page for one trade in one town. Staging preview.</p><div class="card">
+<label>Business name</label><input id="b" value="Your Business">
+<div class="row"><div><label>Trade</label><input id="t" value="plumber"></div><div><label>Town</label><input id="a" value="Sheffield"></div></div>
+<label>Nearby areas you cover (comma separated)</label><input id="n" value="Hillsborough, Crookes, Nether Edge">
+<label>Services (comma separated)</label><input id="sv" value="boiler repair, leak repair, bathroom plumbing">
+<label>Phone</label><input id="p" placeholder="0114 000 0000">
+<label>Years trading (optional)</label><input id="y">
+<button onclick="g()">Build the page</button><div class="out" id="o" hidden></div><button id="cp" hidden onclick="navigator.clipboard.writeText(document.getElementById('o').textContent);this.textContent='Copied'">Copy page text</button>
+<script>function L(x){return x.split(',').map(function(s){return s.trim()}).filter(Boolean)}
+function g(){var T=t.value.trim(),A=a.value.trim(),B=document.getElementById('b').value.trim(),S=L(sv.value),N=L(n.value);
+var s='TITLE: '+T.charAt(0).toUpperCase()+T.slice(1)+' in '+A+' | '+B+'\n\nH1: '+T.charAt(0).toUpperCase()+T.slice(1)+' in '+A+'\n\n'+B+' is a '+T+' serving '+A+(N.length?' and nearby: '+N.join(', '):'')+'.'+(y.value.trim()?' We have been trading for '+y.value.trim()+' years.':'')+'\n\nWhat we do in '+A+':\n'+S.map(function(x){return '- '+x.charAt(0).toUpperCase()+x.slice(1)}).join('\n')+'\n\nQuestions people ask:\nQ: Who should I call for a '+T+' in '+A+'?\nA: '+B+' covers '+A+(N.length?', '+N.join(', '):'')+'. '+(p.value.trim()?'Call '+p.value.trim()+'.':'Get in touch to book.')+'\n\nTIP: add your address, opening hours and a few real customer reviews. Pages like this help AI and Google understand where you work. They do not guarantee a result.';
+o.hidden=false;cp.hidden=false;o.textContent=s}</script></div></div></body></html>

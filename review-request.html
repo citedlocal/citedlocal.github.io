@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review-request tool | Cited</title>
+<style>body{margin:0;background:#fbfaf7;color:#0c0d10;font:16px/1.55 system-ui,sans-serif}.w{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.card{background:#fff;border-radius:20px;box-shadow:0 0 0 1px #e9e5db;padding:24px;margin-top:16px}h1{font-size:32px;letter-spacing:-.03em;margin:14px 0 6px}
+label{display:block;font-size:12px;font-weight:600;color:#8a877f;margin:12px 0 4px}input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #dfd9cc;border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:150px}button{margin-top:16px;width:100%;border:0;border-radius:99px;background:#f0531c;color:#fff;font:inherit;font-weight:600;padding:14px;cursor:pointer}
+.out{white-space:pre-wrap;background:#f3f0e8;border-radius:12px;padding:14px;margin-top:14px;font-size:15px}.s{color:#8a877f;font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}</style></head><body><div class="w"><img src="cited-logo-dark.svg" height="28" alt="Cited"><h1>Review-request tool</h1><p class="s">Make a short message your customers can tap to leave a Google review. Staging preview.</p><div class="card">
+<label>Business name</label><input id="b" value="Your Business">
+<label>Customer first name (optional)</label><input id="c">
+<label>Your Google review link</label><input id="l" placeholder="https://g.page/r/..../review">
+<label>Send by</label><select id="ch"><option value="text">Text message</option><option value="email">Email</option></select>
+<button onclick="g()">Write the message</button><div class="out" id="o" hidden></div><button id="cp" hidden onclick="navigator.clipboard.writeText(document.getElementById('o').textContent);this.textContent='Copied'">Copy message</button>
+<script>function g(){var n=c.value.trim(),b=document.getElementById('b').value.trim(),u=l.value.trim()||'[your review link]';
+var t=(n?'Hi '+n+',':'Hi,')+(ch.value=='email'?'\n\nThanks for choosing '+b+'. If you were happy with the work, would you leave us a short Google review? It takes a minute and helps other local people find us.\n\n'+u+'\n\nThank you,\n'+b:'\n\nThanks for choosing '+b+'. If you were happy with the work, a short Google review helps a lot.\n\n'+u+'\n\nThank you.');
+o.hidden=false;cp.hidden=false;o.textContent=t}</script></div></div></body></html>

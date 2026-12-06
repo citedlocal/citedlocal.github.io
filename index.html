@@ -441,7 +441,8 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
 .tier .when{font-size:13.5px;color:var(--mute);margin:-10px 0 18px}
 .tier.hot .when{color:#8c8f9a}
 @media (max-width:640px){.rform .two{grid-template-columns:1fr}.tiers.four{grid-template-columns:1fr}}
-@media (min-width:1100px){.tiers{grid-template-columns:repeat(4,1fr)}.tier{padding:30px 22px 26px}.amt{font-size:46px}}
+@media (max-width:900px){.tiers[style]{grid-template-columns:1fr!important}}
+@media (min-width:1100px){.tiers:not([style]){grid-template-columns:repeat(4,1fr)}.tier{padding:30px 22px 26px}.amt{font-size:46px}}
 </style>
 </head>
 <body>
@@ -465,7 +466,7 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
 <nav class="nav" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Cited home"><img src="cited-logo-dark.svg" alt="Cited" width="87" height="28" style="display:block;height:28px;width:auto"></a>
  <div class="navlinks">
-  <a class="t" href="#why">Why it matters</a><a class="t" href="#sample">The audit</a><a class="t" href="#how">How it works</a><a class="t" href="#pricing">Pricing</a><a class="t" href="#faq">FAQ</a>
+  <a class="t" href="#why">Why it matters</a><a class="t" href="#sample">The audit</a><a class="t" href="#how">How it works</a><a class="t" href="#pricing">Pricing</a><a class="t" href="#tools">Free tools</a><a class="t" href="#faq">FAQ</a>
   <a class="btn sm" href="#start" data-plan="Free audit">Get my free report</a>
  </div>
 </div></nav>
@@ -654,6 +655,12 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
    <ul><li><svg><use href="#check"/></svg>A full audit, not a sample</li><li><svg><use href="#check"/></svg>Every fix from your audit, done in 14 days from the day we have your access</li><li><svg><use href="#check"/></svg>A before and after report from a re-check 30 days later</li></ul>
    <a class="btn line" href="#start" data-plan="Fix Sprint, £950 one-off">Choose Fix Sprint</a>
   </div>
+ </div>
+<div class="head c" id="tools" style="margin-top:72px"><h3 class="h2" style="font-size:30px">Free tools and extras</h3></div>
+ <div class="tiers" style="margin-top:28px;grid-template-columns:repeat(3,1fr)">
+  <div class="tier"><div class="nm">Monthly re-check</div><p class="desc">The same questions, every month, so you can see what changed.</p><div class="amt" style="font-size:40px">&pound;29<small>per month</small></div><a class="btn line" href="monthly-recheck.html">See the monthly re-check</a></div>
+  <div class="tier"><div class="nm">Review-request tool</div><p class="desc">Write a short text or email asking a customer for a Google review.</p><div class="amt" style="font-size:40px">Free</div><a class="btn line" href="review-request.html">Open the tool</a></div>
+  <div class="tier"><div class="nm">Location-page builder</div><p class="desc">Get paste-ready page text for one trade in one town.</p><div class="amt" style="font-size:40px">Free</div><a class="btn line" href="location-page-builder.html">Open the tool</a></div>
  </div>
 </div></section>
 
