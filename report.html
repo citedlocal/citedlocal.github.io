@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI visibility report | Cited</title>
+<style>
+  :root { --ink:#16181e; --muted:#6f727d; --faint:#8c8f9a; --accent:#ff7a2f; --accent-dark:#a8360b; --bg:#fbfaf7; --card:#ffffff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Cited Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:560px; margin:0 auto; padding:48px 20px 64px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:40px; }
+  header img { height:28px; }
+  .eyebrow { color:var(--accent-dark); font-weight:600; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+  h1 { font-size:34px; line-height:1.15; letter-spacing:-0.02em; margin-bottom:12px; }
+  .sub { color:var(--muted); font-size:17px; margin-bottom:28px; }
+  .card { background:var(--card); border:1px solid #e8e5df; border-radius:14px; padding:26px; box-shadow:0 1px 2px rgba(22,24,30,.04); }
+  label { display:block; font-weight:600; font-size:14px; margin:18px 0 6px; }
+  label:first-child { margin-top:0; }
+  input[type=text], input[type=url], input[type=email], select { width:100%; padding:12px 14px; font-size:16px; border:1px solid #d9d5cd; border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  .hint { font-size:13px; color:var(--faint); margin-top:5px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-size:14px; color:var(--muted); }
+  .consent input { margin-top:3px; }
+  button { width:100%; margin-top:22px; padding:14px; font-size:17px; font-weight:700; color:#fff; background:var(--accent); border:none; border-radius:10px; cursor:pointer; font-family:inherit; }
+  button:hover { background:var(--accent-dark); }
+  .reassure { text-align:center; font-size:13px; color:var(--faint); margin-top:14px; }
+  .steps { margin-top:40px; }
+  .step { display:flex; gap:14px; margin-bottom:16px; }
+  .n { flex:0 0 28px; height:28px; border-radius:50%; background:#ffe3d1; color:var(--accent-dark); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .step p { font-size:15px; color:var(--muted); }
+  .step strong { color:var(--ink); }
+  footer { margin-top:48px; text-align:center; font-size:13px; color:var(--faint); }
+  footer a { color:var(--faint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="cited-logo-dark.svg" alt="Cited"></header>
+
+  <p class="eyebrow">Free report</p>
+  <h1>Find out who AI sends your customers to</h1>
+  <p class="sub">More people ask ChatGPT, Gemini and Claude who to call than ever before. We ask them about your trade in your area and send you a free one-page report showing how often they name you, and who they name instead.</p>
+
+  <form class="card" action="https://api.web3forms.com/submit" method="POST">
+    <label for="url">Your website</label>
+    <input type="url" id="url" name="url" placeholder="https://yourfirm.co.uk" required>
+
+    <label for="trade">Your trade</label>
+    <select id="trade" name="trade" required>
+      <option value="">Choose one</option>
+      <option>Electrician</option>
+      <option>Plumber</option>
+      <option>Heating engineer</option>
+      <option>Roofer</option>
+      <option>Builder</option>
+      <option>Locksmith</option>
+      <option>Other</option>
+    </select>
+
+    <label for="area">Your area</label>
+    <input type="text" id="area" name="area" placeholder="e.g. Wandsworth, or SW18" required>
+    <p class="hint">The town, borough or postcode area you want to be found in.</p>
+
+    <label for="email">Email for the report</label>
+    <input type="email" id="email" name="email" placeholder="you@yourfirm.co.uk" required>
+
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I am happy for Cited to email me the free report and the occasional follow-up. I can opt out at any time.</span></label>
+
+    <button type="submit">Get my free report</button>
+    <p class="reassure">Free one-page report, usually within one working day. No card, no subscription.</p>
+    <input type="hidden" name="access_key" value="1edd928d-d225-41c2-b753-61162c2cfb99">
+    <input type="hidden" name="subject" value="Free report request (citedlocal.co.uk)">
+    <input type="hidden" name="from_name" value="Cited website">
+    <input type="hidden" name="redirect" value="https://citedlocal.co.uk/report-thanks.html">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+  </form>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><strong>We ask the AI assistants.</strong> The same questions your customers ask, in your trade and your area, across ChatGPT, Gemini and Claude.</p></div>
+    <div class="step"><div class="n">2</div><p><strong>We count who gets named.</strong> How often your firm comes up, and which rivals AI recommends instead.</p></div>
+    <div class="step"><div class="n">3</div><p><strong>You get the report.</strong> One page, plain English, free. A fuller breakdown is available if you want it.</p></div>
+  </div>
+
+  <footer>Cited · <a href="mailto:hello@citedlocal.co.uk">hello@citedlocal.co.uk</a> · citedlocal.co.uk</footer>
+</div>
+</body>
+</html>
