@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://citedlocal.co.uk/sitemap.xml
