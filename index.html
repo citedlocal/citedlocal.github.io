@@ -687,7 +687,7 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
    <ul><li><svg><use href="#check"/></svg>A service page for your trade and area, plus 2 more area pages</li><li><svg><use href="#check"/></svg>Google Business Profile tidied: categories, services, description, review-request link</li><li><svg><use href="#check"/></svg>Added to up to 10 UK trade directories you are missing from</li><li><svg><use href="#check"/></svg>A re-run of the same AI questions 30 days later, with a before and after comparison</li></ul><p class="when" style="margin-top:0">After that, a fresh check every month is &pound;29 a month. Stop any time.</p>
    <p class="when">Payment upfront. No contract. Not VAT registered, so &pound;395 is the total. We take 2 new Fixes a week. Done within 10 working days of getting your access. We do the work and the re-check.</p>
    <p style="margin:0 0 12px"><a class="tlink" href="fix.html" style="color:#ffae73">See what&#39;s included</a></p>
-   <a class="btn acc" href="#start" data-plan="Cited Fix, £395 one-off">Book Cited Fix - &pound;395</a>
+   <a class="btn acc" href="index.html?plan=fix#fix-enquiry">Ask about Cited Fix - &pound;395</a>
   </div>
   <div class="tier">
    <div class="nm">Monthly re-check</div><p class="desc">See what changed, month by month.</p>
@@ -735,6 +735,25 @@ footer .fr{display:flex;gap:24px;flex-wrap:wrap}
  <p class="reqmsg">Free report, usually within one working day. Questions: hello@citedlocal.co.uk</p>
 </div></section>
 
+<section class="dark close" id="fix-enquiry" hidden><div class="wrap">
+ <h2>Ask about <span>Cited Fix</span></h2>
+ <p class="lead">£395 total, one-off. Leave your details and we'll email you about the work and next steps. No payment is taken here.</p>
+ <div style="max-width:560px;margin:32px auto 0"><form class="rform" id="fixForm" novalidate>
+  <div class="fields" style="display:grid;gap:10px">
+   <div class="fld"><label for="fxbiz">Your business name</label><input id="fxbiz" name="business" required maxlength="80" autocomplete="organization"></div>
+   <div class="fld"><label for="fxarea">Town or postcode you serve</label><input id="fxarea" name="area" required maxlength="80" autocomplete="address-level2"></div>
+   <div class="fld"><label for="fxemail">Your email address</label><input id="fxemail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+   <input type="hidden" name="plan" value="Cited Fix (£395 one-off)">
+   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+   <button class="btn acc" type="submit">Send Cited Fix enquiry</button>
+   <p style="margin:10px 0 0;font-size:13px;opacity:.75"><a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy policy</a></p>
+   <p class="errmsg" role="alert"></p>
+  </div>
+  <p class="okmsg" role="status" tabindex="-1">Thanks. We received your Cited Fix enquiry. We'll reply by email about the work and next steps. You haven't booked or paid for anything.</p>
+ </form></div>
+ <p class="reqmsg"><a href="index.html#start" style="color:inherit;text-decoration:underline">Want the free report instead?</a></p>
+</div></section>
+
 <footer><div class="wrap">
  <a class="logo" href="#top"><span class="mark"><svg><use href="#cmark"/></svg></span>Cited</a>
  <div class="fr"><a href="#sample">The audit</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>hello@citedlocal.co.uk</div>
@@ -753,14 +772,15 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
  var nav=document.getElementById('nav');
  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}
  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
- var plan='Free audit';
- document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
-  plan=a.getAttribute('data-plan');
-  var pl=document.getElementById('planline');
-  if(pl){pl.style.display='block';pl.textContent='Plan chosen: '+plan+'. Start with the free report below.'}
-  document.querySelectorAll('input[name=plan]').forEach(function(i){i.value=plan});
- })});
- (function(){var m=/[?&]plan=fix/.test(location.search);if(m){plan='Cited Fix, £395 one-off';var pl=document.getElementById('planline');if(pl){pl.style.display='block';pl.textContent='Plan chosen: '+plan+'. Start with the free report below.'}document.querySelectorAll('input[name=plan]').forEach(function(i){i.value=plan})}})();
+ var paid=new URLSearchParams(location.search).get('plan')==='fix'||location.hash==='#fix-enquiry';
+ var paidSection=document.getElementById('fix-enquiry');
+ if(paid&&paidSection){
+  paidSection.hidden=false;
+  if(location.hash==='#start'||location.hash==='#fix-enquiry'||!location.hash){
+   history.replaceState(null,'',location.pathname+location.search+'#fix-enquiry');
+   requestAnimationFrame(function(){paidSection.scrollIntoView()});
+  }
+ }
  function wire(id){
   var f=document.getElementById(id);if(!f)return;
   f.addEventListener('submit',function(e){
@@ -769,19 +789,19 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
    var req=f.querySelectorAll('[required]');
    for(var i=0;i<req.length;i++){var el=req[i];var bad=el.type==='radio'?!f.querySelector('input[name="'+el.name+'"]:checked'):(el.type==='checkbox'?!el.checked:!el.value.trim());
     if(bad||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){err.textContent='Please complete every field'+(el.type==='checkbox'?' and tick the box':'')+'.';err.style.display='block';el.focus();return}}
-   var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
-   var d=new FormData(f);var o={access_key:KEY,subject:'Free report request (citedlocal.co.uk)',from_name:'Cited site'};
+   var btn=f.querySelector('button[type=submit]');var original=btn.textContent;btn.disabled=true;btn.textContent='Sending...';
+   var d=new FormData(f);var o={access_key:KEY,subject:id==='fixForm'?'Cited Fix enquiry (citedlocal.co.uk)':'Free report request (citedlocal.co.uk)',from_name:'Cited site'};
    d.forEach(function(v,k){o[k]=v});o.website=o.business;
    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
    .then(function(r){return r.json()}).then(function(j){
-     if(j&&j.success){f.classList.add('sent')}else{throw new Error('x')}})
-   .catch(function(){btn.disabled=false;btn.textContent='Check my name free';err.textContent='That did not send. Please try again in a minute.';err.style.display='block'});
+     if(j&&j.success){f.classList.add('sent');if(id==='fixForm')f.querySelector('.okmsg').focus()}else{throw new Error('x')}})
+   .catch(function(){btn.disabled=false;btn.textContent=original;err.textContent='That did not send. Please try again in a minute.';err.style.display='block'});
   });
  }
- wire('hForm');wire('cForm');
+ wire('hForm');wire('cForm');wire('fixForm');
 })();
 </script>
 <script>(function(){try{var r=document.querySelector('.rw');var q=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(r&&!q){var w=JSON.parse(r.getAttribute('data-w'));r.setAttribute('aria-label','a local tradesperson?');r.textContent='';r.classList.add('js');var s=w.map(function(t,i){var e=document.createElement('span');e.className='rw-w'+(i?'':' on first');e.textContent=t;e.setAttribute('aria-hidden','true');r.appendChild(e);return e});var n=0;setInterval(function(){var o=s[n];n=(n+1)%s.length;var c=s[n];c.classList.remove('first');o.classList.remove('on');o.classList.add('out');c.classList.add('on');setTimeout(function(){o.classList.remove('out')},800)},2400)}
 var a=document.querySelector('.aic');if(a&&!q){var c=a.querySelectorAll('.ai');a.classList.add('js');var k=0;c[0].classList.add('on');setInterval(function(){c[k].classList.remove('on');k=(k+1)%c.length;c[k].classList.add('on')},1800)}}catch(e){}})();</script></body>
-                                                     </html>
+    </html>
